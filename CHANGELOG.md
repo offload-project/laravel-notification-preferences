@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.5.0 - 2026-06-14
+
+### Other
+- Docs/updates 614 [#14](https://github.com/offload-project/laravel-notification-preferences/pull/14)
+
 ## v1.4.0 - 2026-05-09
 
 ### Added
