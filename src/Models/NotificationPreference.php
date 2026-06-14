@@ -17,6 +17,15 @@ use Illuminate\Support\Carbon;
  * @property bool $enabled
  * @property Carbon $created_at
  * @property Carbon $updated_at
+ * @property-read Model|null $user
+ *
+ * @method static Builder<NotificationPreference> query()
+ * @method static Builder<NotificationPreference> forUser(int|string $userId)
+ * @method static Builder<NotificationPreference> forNotification(string $notificationType)
+ * @method static Builder<NotificationPreference> forChannel(string $channel)
+ * @method static Builder<NotificationPreference> enabled()
+ *
+ * @mixin Builder<NotificationPreference>
  */
 final class NotificationPreference extends Model
 {
@@ -33,12 +42,9 @@ final class NotificationPreference extends Model
         'enabled' => 'boolean',
     ];
 
-    /** @param array<string, mixed> $attributes */
-    public function __construct(array $attributes = [])
+    public function getTable(): string
     {
-        parent::__construct($attributes);
-
-        $this->setTable(config('notification-preferences.table_name', 'notification_preferences'));
+        return config('notification-preferences.table_name', 'notification_preferences');
     }
 
     /** @return BelongsTo<Model, $this> */
