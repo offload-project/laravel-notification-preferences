@@ -1,10 +1,10 @@
-<p align="center">
-    <a href="https://packagist.org/packages/offload-project/laravel-notification-preferences"><img src="https://img.shields.io/packagist/v/offload-project/laravel-notification-preferences.svg?style=flat-square" alt="Latest Version on Packagist"></a>
-    <a href="https://github.com/offload-project/laravel-notification-preferences/actions"><img src="https://img.shields.io/github/actions/workflow/status/offload-project/laravel-notification-preferences/tests.yml?branch=main&style=flat-square" alt="GitHub Tests Action Status"></a>
-    <a href="https://packagist.org/packages/offload-project/laravel-notification-preferences"><img src="https://img.shields.io/packagist/dt/offload-project/laravel-notification-preferences.svg?style=flat-square" alt="Total Downloads"></a>
-</p>
-
 # Laravel Notification Preferences
+
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/offload-project/laravel-notification-preferences.svg?style=flat-square)](https://packagist.org/packages/offload-project/laravel-notification-preferences)
+[![Tests](https://img.shields.io/github/actions/workflow/status/offload-project/laravel-notification-preferences/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/offload-project/laravel-notification-preferences/actions/workflows/tests.yml)
+[![Build](https://img.shields.io/github/actions/workflow/status/offload-project/laravel-notification-preferences/release.yml?label=build&style=flat-square)](https://github.com/offload-project/laravel-notification-preferences/actions/workflows/release.yml)
+[![Total Downloads](https://img.shields.io/packagist/dt/offload-project/laravel-notification-preferences.svg?style=flat-square)](https://packagist.org/packages/offload-project/laravel-notification-preferences)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)](LICENSE.md)
 
 A Laravel package for managing user notification preferences with support for multiple channels, notification groups,
 and automatic channel filtering — perfect for building notification settings UIs.
@@ -187,7 +187,8 @@ Prevent users from disabling critical notifications:
 
 ## Permission Gating
 
-Tie notifications to a Gate ability so users only see — and only receive — notifications they're authorized for. Works with native policies, Spatie Permission, Bouncer, or any package that registers with Laravel's Gate.
+Tie notifications to a Gate ability so users only see — and only receive — notifications they're authorized for. Works
+with native policies, Spatie Permission, Bouncer, or any package that registers with Laravel's Gate.
 
 **Option 1: Implement the interface** (recommended for notifications you own):
 
@@ -261,7 +262,8 @@ Event::listen(NotificationPreferenceChanged::class, function ($event) {
 });
 ```
 
-`NotificationAuthorizationDenied` is dispatched whenever a notification is blocked by a failing Gate check (see [Permission Gating](#permission-gating)):
+`NotificationAuthorizationDenied` is dispatched whenever a notification is blocked by a failing Gate check (
+see [Permission Gating](#permission-gating)):
 
 ```php
 use OffloadProject\NotificationPreferences\Events\NotificationAuthorizationDenied;
@@ -415,7 +417,8 @@ try {
 
 ## Email Unsubscribe Links
 
-The package can generate signed URLs that let users unsubscribe directly from emails — no login required. It also supports `List-Unsubscribe` headers for native unsubscribe buttons in Gmail, Apple Mail, and other clients (RFC 8058).
+The package can generate signed URLs that let users unsubscribe directly from emails — no login required. It also
+supports `List-Unsubscribe` headers for native unsubscribe buttons in Gmail, Apple Mail, and other clients (RFC 8058).
 
 ### Adding Unsubscribe Links to Notifications
 
@@ -440,7 +443,8 @@ class OrderShipped extends Notification
 }
 ```
 
-`withUnsubscribeHeaders()` adds `List-Unsubscribe` and `List-Unsubscribe-Post` headers so email clients can show native unsubscribe buttons. The `getUnsubscribeUrl()` method generates a signed URL you can place anywhere in the email body.
+`withUnsubscribeHeaders()` adds `List-Unsubscribe` and `List-Unsubscribe-Post` headers so email clients can show native
+unsubscribe buttons. The `getUnsubscribeUrl()` method generates a signed URL you can place anywhere in the email body.
 
 ### Generating URLs Directly
 
@@ -545,31 +549,32 @@ rm config/notification-preferences.php
 
 ### Notifications
 
-| Option               | Type   | Description                             |
-|----------------------|--------|-----------------------------------------|
-| `group`              | string | Group key this notification belongs to  |
-| `label`              | string | Display name for UI                     |
-| `description`        | string | Optional description for UI             |
-| `default_preference` | string | `opt_in` or `opt_out` (overrides group) |
-| `default_channels`   | array  | Specific channels enabled by default    |
-| `force_channels`     | array  | Channels that cannot be disabled        |
+| Option               | Type   | Description                                                                                                                                           |
+|----------------------|--------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `group`              | string | Group key this notification belongs to                                                                                                                |
+| `label`              | string | Display name for UI                                                                                                                                   |
+| `description`        | string | Optional description for UI                                                                                                                           |
+| `default_preference` | string | `opt_in` or `opt_out` (overrides group)                                                                                                               |
+| `default_channels`   | array  | Specific channels enabled by default                                                                                                                  |
+| `force_channels`     | array  | Channels that cannot be disabled                                                                                                                      |
 | `ability`            | string | Gate ability the user must pass to receive (also hides from preferences UI). Prefer the `AuthorizesNotification` interface for notifications you own. |
-| `order`              | int    | Sort order within group                 |
+| `order`              | int    | Sort order within group                                                                                                                               |
 
 ### Unsubscribe
 
-| Option                | Type        | Description                                                     |
-|-----------------------|-------------|-----------------------------------------------------------------|
-| `enabled`             | bool        | Register unsubscribe routes (default: true)                     |
-| `route_prefix`        | string      | URL prefix for routes (default: notification-preferences)       |
-| `middleware`          | array       | Middleware stack for routes (default: ['web'])                   |
-| `url_ttl`             | int\|null   | Signed URL expiration in minutes (null = permanent)             |
-| `redirect_url`        | string\|null| Redirect after action, or null for JSON response               |
-| `resubscribe_enabled` | bool        | Register resubscribe route (default: true)                      |
+| Option                | Type         | Description                                               |
+|-----------------------|--------------|-----------------------------------------------------------|
+| `enabled`             | bool         | Register unsubscribe routes (default: true)               |
+| `route_prefix`        | string       | URL prefix for routes (default: notification-preferences) |
+| `middleware`          | array        | Middleware stack for routes (default: ['web'])            |
+| `url_ttl`             | int\|null    | Signed URL expiration in minutes (null = permanent)       |
+| `redirect_url`        | string\|null | Redirect after action, or null for JSON response          |
+| `resubscribe_enabled` | bool         | Register resubscribe route (default: true)                |
 
 ## AI Coding Assistant Skill
 
-This package ships a [Laravel Boost](https://skills.laravel.cloud/) skill so coding assistants (Claude Code, Cursor, etc.) follow the package's conventions when generating code. Install it in your app with:
+This package ships a [Laravel Boost](https://skills.laravel.cloud/) skill so coding assistants (Claude Code, Cursor,
+etc.) follow the package's conventions when generating code. Install it in your app with:
 
 ```bash
 php artisan boost:add-skill offload-project/laravel-notification-preferences
