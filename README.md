@@ -23,6 +23,33 @@ and automatic channel filtering — perfect for building notification settings U
 - **Email Unsubscribe Links** — Signed URLs for one-click unsubscribe with `List-Unsubscribe` header support
 - **Input Validation** — Prevents setting preferences for unregistered notifications/channels
 
+## Table of Contents
+
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Managing Preferences](#managing-preferences)
+- [Bulk Operations](#bulk-operations)
+- [Explicit Control with Trait](#explicit-control-with-trait)
+- [Forced Channels](#forced-channels)
+- [Permission Gating](#permission-gating)
+- [Per-Channel Defaults](#per-channel-defaults)
+- [Events](#events)
+- [Using the Facade](#using-the-facade)
+- [Using the Interface](#using-the-interface)
+- [Table Structure Output](#table-structure-output)
+- [Inertia.js Integration](#inertiajs-integration)
+- [Cache Management](#cache-management)
+- [Exception Handling](#exception-handling)
+- [Email Unsubscribe Links](#email-unsubscribe-links)
+- [Uninstalling](#uninstalling)
+- [Configuration Reference](#configuration-reference)
+- [AI Coding Assistant Skill](#ai-coding-assistant-skill)
+- [Testing](#testing)
+- [Contributing](#contributing)
+- [Security](#security)
+- [License](#license)
+
 ## Requirements
 
 - PHP 8.3+
@@ -540,12 +567,33 @@ rm config/notification-preferences.php
 | `redirect_url`        | string\|null| Redirect after action, or null for JSON response               |
 | `resubscribe_enabled` | bool        | Register resubscribe route (default: true)                      |
 
+## AI Coding Assistant Skill
+
+This package ships a [Laravel Boost](https://skills.laravel.cloud/) skill so coding assistants (Claude Code, Cursor, etc.) follow the package's conventions when generating code. Install it in your app with:
+
+```bash
+php artisan boost:add-skill offload-project/laravel-notification-preferences
+```
+
+The skill source lives at [`skills/SKILL.md`](skills/SKILL.md).
+
 ## Testing
 
 ```bash
-./vendor/bin/pest
+composer test
 ```
+
+## Contributing
+
+Contributions are welcome! Please see the documents below before getting started.
+
+- [Contributing Guide](CONTRIBUTING.md) — setup, workflow, commit conventions, and PR process
+- [Code of Conduct](CODE_OF_CONDUCT.md) — expectations for participation in this project
+
+## Security
+
+- [Security Policy](SECURITY.md) — how to report a vulnerability privately
 
 ## License
 
-The MIT License (MIT). Please see [License File](LICENSE) for more information.
+The MIT License (MIT). Please see [License File](LICENSE.md) for more information.
